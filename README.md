@@ -1,5 +1,7 @@
 # Madoe - Leitor de HQ e Mangá
 
+<p align="center"><b>Português</b> · <a href="README.en.md">English</a></p>
+
 [![Build and test](https://github.com/theux-dev/madoe/actions/workflows/build.yml/badge.svg)](https://github.com/theux-dev/madoe/actions/workflows/build.yml)
 
 > *A janela para as suas histórias.*
@@ -133,7 +135,7 @@ Se você é titular de direitos de alguma dessas obras e quer a remoção de uma
 | Interface | Jetpack Compose (BOM 2024.12.01), Material 3, Navigation Compose 2.8.5 |
 | Arquitetura | MVVM com repositórios e injeção de dependência com Hilt 2.52 |
 | Dados locais | Room 2.6.1 (biblioteca, coleções, marcadores) e DataStore 1.1.1 (preferências) |
-| Arquivos | Storage Access Framework; Apache Commons Compress 1.27.1 (ZIP, TAR, 7z), XZ for Java 1.10, junrar 8.1.1 (RAR) e `PdfRenderer` do Android (PDF) |
+| Arquivos | Storage Access Framework; Apache Commons Compress 1.28.0 (ZIP, TAR, 7z), XZ for Java 1.10, junrar 8.1.1 (RAR) e `PdfRenderer` do Android (PDF) |
 | Imagens | Coil 2.7.0 (capas) e `BitmapFactory` com amostragem (páginas) |
 | Build | Android Gradle Plugin 8.7.3, Gradle 8.9 (wrapper), KSP |
 | Testes | JUnit 4, AndroidX Test, kotlinx-coroutines-test |
