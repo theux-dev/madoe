@@ -202,4 +202,14 @@
     <string name="app_icon_change_message">O Android pode fechar o Madoe ao trocar o ícone, e em alguns celulares o atalho some da tela inicial. Se isso acontecer, o app continua na gaveta de apps, e você pode arrastá-lo de novo para a tela inicial.</string>
     <string name="app_icon_change_confirm">Trocar</string>
     <string name="app_icon_change_failed">Não foi possível trocar o ícone neste aparelho.</string>
+    <!-- Motivos de falha ao abrir ou importar -->
+    <string name="error_cannot_open">Não foi possível abrir o arquivo.</string>
+    <string name="error_password_protected">Arquivos protegidos por senha não são suportados.</string>
+    <string name="error_invalid_or_corrupt">O arquivo é inválido ou está corrompido.</string>
+    <string name="error_unrecognized_format">Formato não reconhecido (não é ZIP, RAR, 7z nem TAR).</string>
+    <string name="error_no_pages">Nenhuma página encontrada neste arquivo.</string>
+    <string name="error_out_of_memory">Memória insuficiente para abrir este arquivo.</string>
+    <string name="error_not_in_library">Este título não está mais na biblioteca.</string>
+    <string name="error_unexpected">Erro inesperado.</string>
+    <string name="import_failed_line">%1$s: %2$s</string>
 </resources>

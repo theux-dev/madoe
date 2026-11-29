@@ -33,7 +33,7 @@ class ArchivePageSource internal constructor(
             .map { it.index }
         if (pages.isEmpty()) {
             backend.close()
-            throw CorruptComicException("Nenhuma imagem encontrada no arquivo")
+            throw CorruptComicException("Nenhuma imagem encontrada no arquivo", error = ComicError.NO_PAGES)
         }
     }
 
@@ -85,7 +85,7 @@ class ArchivePageSource internal constructor(
                     viaChannel = { s -> RarBackend(openRar(File(s.procPath)), listOf(s)) },
                     viaFile = { f, cleanup -> RarBackend(openRar(f), listOf(cleanup)) },
                 )
-                null -> throw CorruptComicException("Formato não reconhecido (não é ZIP, RAR, 7z nem TAR)")
+                null -> throw CorruptComicException("Formato não reconhecido (não é ZIP, RAR, 7z nem TAR)", error = ComicError.UNRECOGNIZED_FORMAT)
             }
             return ArchivePageSource(backend)
         }
@@ -93,7 +93,7 @@ class ArchivePageSource internal constructor(
         private fun openRar(file: File): Archive {
             val archive = Archive(file)
             try {
-                if (archive.isEncrypted) throw CorruptComicException("Arquivo protegido por senha não é suportado")
+                if (archive.isEncrypted) throw CorruptComicException("Arquivo protegido por senha não é suportado", error = ComicError.PASSWORD_PROTECTED)
             } catch (e: Throwable) {
                 runCatching { archive.close() }
                 throw e
@@ -123,7 +123,7 @@ class ArchivePageSource internal constructor(
             val file = try {
                 context.copyToCache(uri, prefix)
             } catch (e: IOException) {
-                throw CorruptComicException("Não foi possível abrir o arquivo", e)
+                throw CorruptComicException("Não foi possível abrir o arquivo", e, ComicError.CANNOT_OPEN)
             }
             try {
                 return viaFile(file, Closeable { file.delete() })
@@ -132,7 +132,7 @@ class ArchivePageSource internal constructor(
                 throw e
             } catch (e: Exception) {
                 file.delete()
-                throw CorruptComicException("Arquivo inválido ou corrompido", e)
+                throw CorruptComicException("Arquivo inválido ou corrompido", e, ComicError.INVALID_OR_CORRUPT)
             }
         }
 
@@ -149,9 +149,9 @@ class ArchivePageSource internal constructor(
                         total += n
                     }
                     total
-                } ?: throw CorruptComicException("Não foi possível abrir o arquivo")
+                } ?: throw CorruptComicException("Não foi possível abrir o arquivo", error = ComicError.CANNOT_OPEN)
             } catch (e: IOException) {
-                throw CorruptComicException("Não foi possível ler o arquivo", e)
+                throw CorruptComicException("Não foi possível ler o arquivo", e, ComicError.CANNOT_OPEN)
             }
             fun at(i: Int) = head[i].toInt() and 0xFF
             return when {

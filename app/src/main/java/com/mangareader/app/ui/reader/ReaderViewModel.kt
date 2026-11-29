@@ -15,8 +15,10 @@ import com.mangareader.app.data.model.ReadingMode
 import com.mangareader.app.data.prefs.SettingsRepository
 import com.mangareader.app.data.repo.BookmarkRepository
 import com.mangareader.app.data.repo.ComicRepository
+import com.mangareader.app.data.source.ComicError
 import com.mangareader.app.data.source.PageSourceFactory
 import com.mangareader.app.data.source.exportFileName
+import com.mangareader.app.data.source.toComicError
 import com.mangareader.app.data.storage.PageSaver
 import com.mangareader.app.data.storage.SaveResult
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -45,7 +47,7 @@ sealed interface ReaderMessage {
 
 sealed interface ReaderState {
     data object Loading : ReaderState
-    data class Error(val message: String) : ReaderState
+    data class Error(val error: ComicError) : ReaderState
     data class Ready(val comic: ComicEntity, val loader: PageLoader, val startPage: Int) : ReaderState
 }
 
@@ -94,7 +96,7 @@ class ReaderViewModel @Inject constructor(
     private suspend fun open() {
         val comic = comics.getById(comicId)
         if (comic == null) {
-            _state.value = ReaderState.Error("Este título não está mais na biblioteca.")
+            _state.value = ReaderState.Error(ComicError.NOT_IN_LIBRARY)
             return
         }
         try {
@@ -109,7 +111,7 @@ class ReaderViewModel @Inject constructor(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            _state.value = ReaderState.Error(e.message ?: "Não foi possível abrir o arquivo.")
+            _state.value = ReaderState.Error(e.toComicError())
         }
     }
 

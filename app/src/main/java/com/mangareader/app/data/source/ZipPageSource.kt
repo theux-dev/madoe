@@ -52,7 +52,7 @@ class ZipPageSource private constructor(
             val file = try {
                 context.copyToCache(uri, "zip")
             } catch (e: IOException) {
-                throw CorruptComicException("Não foi possível abrir o arquivo", e)
+                throw CorruptComicException("Não foi possível abrir o arquivo", e, ComicError.CANNOT_OPEN)
             }
             try {
                 val zip = ZipFile.builder().setFile(file).get()
@@ -62,7 +62,7 @@ class ZipPageSource private constructor(
                 throw e
             } catch (e: Exception) {
                 file.delete()
-                throw CorruptComicException("Arquivo ZIP/CBZ inválido ou corrompido", e)
+                throw CorruptComicException("Arquivo ZIP/CBZ inválido ou corrompido", e, ComicError.INVALID_OR_CORRUPT)
             }
         }
 
@@ -79,7 +79,7 @@ class ZipPageSource private constructor(
                 .toList()
             if (images.isEmpty()) {
                 zip.close()
-                throw CorruptComicException("Nenhuma imagem encontrada no arquivo")
+                throw CorruptComicException("Nenhuma imagem encontrada no arquivo", error = ComicError.NO_PAGES)
             }
             return ZipPageSource(zip, images, resources)
         }

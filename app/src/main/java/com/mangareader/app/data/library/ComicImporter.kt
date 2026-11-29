@@ -7,11 +7,13 @@ import com.mangareader.app.R
 import com.mangareader.app.data.db.ComicEntity
 import com.mangareader.app.data.model.ComicFormat
 import com.mangareader.app.data.repo.ComicRepository
+import com.mangareader.app.data.source.ComicError
 import com.mangareader.app.data.source.CorruptComicException
 import com.mangareader.app.data.source.IMAGE_URI_SEPARATOR
 import com.mangareader.app.data.source.PageSource
 import com.mangareader.app.data.source.PageSourceFactory
 import com.mangareader.app.data.source.naturalCompare
+import com.mangareader.app.data.source.toComicError
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.security.MessageDigest
@@ -65,7 +67,7 @@ class ComicImporter @Inject constructor(
     ): ImportResult = withContext(Dispatchers.IO) {
         try {
             factory.open(format, key).use { source ->
-                if (source.pageCount <= 0) throw CorruptComicException("Nenhuma página encontrada")
+                if (source.pageCount <= 0) throw CorruptComicException("Nenhuma página encontrada", error = ComicError.NO_PAGES)
                 val cover = saveCover(source, key)
                 val id = repository.add(
                     ComicEntity(
@@ -83,11 +85,15 @@ class ComicImporter @Inject constructor(
         } catch (e: CancellationException) {
             throw e
         } catch (e: OutOfMemoryError) {
-            ImportResult(failed = listOf("$title: memória insuficiente"))
+            ImportResult(failed = listOf(failureLine(title, ComicError.OUT_OF_MEMORY)))
         } catch (e: Exception) {
-            ImportResult(failed = listOf("$title: ${e.message ?: e.javaClass.simpleName}"))
+            ImportResult(failed = listOf(failureLine(title, e.toComicError())))
         }
     }
+
+    /** "título: motivo", no idioma do usuário. */
+    private fun failureLine(title: String, error: ComicError): String =
+        context.getString(R.string.import_failed_line, title, context.getString(error.messageRes))
 
     private fun saveCover(source: PageSource, key: String): String? = runCatching {
         val bitmap = source.loadPage(0, COVER_WIDTH, COVER_HEIGHT)

@@ -68,12 +68,12 @@ class PdfPageSource private constructor(
 
         fun open(context: Context, uri: Uri): PdfPageSource {
             val pfd = context.contentResolver.openFileDescriptor(uri, "r")
-                ?: throw CorruptComicException("Não foi possível abrir o PDF")
+                ?: throw CorruptComicException("Não foi possível abrir o PDF", error = ComicError.CANNOT_OPEN)
             try {
                 return PdfPageSource(PdfRenderer(pfd), listOf(pfd))
             } catch (e: SecurityException) {
                 pfd.close()
-                throw CorruptComicException("PDF protegido por senha não é suportado", e)
+                throw CorruptComicException("PDF protegido por senha não é suportado", e, ComicError.PASSWORD_PROTECTED)
             } catch (e: IOException) {
                 pfd.close()
                 return fromCacheCopy(context, uri)
@@ -84,7 +84,7 @@ class PdfPageSource private constructor(
             val file: File = try {
                 context.copyToCache(uri, "pdf")
             } catch (e: IOException) {
-                throw CorruptComicException("Não foi possível abrir o PDF", e)
+                throw CorruptComicException("Não foi possível abrir o PDF", e, ComicError.CANNOT_OPEN)
             }
             val pfd = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
             try {
@@ -92,7 +92,7 @@ class PdfPageSource private constructor(
             } catch (e: Exception) {
                 pfd.close()
                 file.delete()
-                throw CorruptComicException("PDF inválido, protegido ou corrompido", e)
+                throw CorruptComicException("PDF inválido, protegido ou corrompido", e, ComicError.INVALID_OR_CORRUPT)
             }
         }
     }

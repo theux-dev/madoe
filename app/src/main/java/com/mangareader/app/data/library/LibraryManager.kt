@@ -7,6 +7,7 @@ import android.os.SystemClock
 import com.mangareader.app.data.model.ComicFormat
 import com.mangareader.app.data.prefs.SettingsRepository
 import com.mangareader.app.data.repo.ComicRepository
+import com.mangareader.app.data.source.ComicError
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -131,7 +132,7 @@ class LibraryManager @Inject constructor(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    ImportResult(failed = listOf("Erro inesperado: ${e.message ?: e.javaClass.simpleName}"))
+                    ImportResult(failed = listOf(context.getString(ComicError.UNEXPECTED.messageRes)))
                 }
                 _state.value = LibraryTaskState(
                     running = false,

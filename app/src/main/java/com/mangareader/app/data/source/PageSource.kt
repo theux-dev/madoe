@@ -1,7 +1,10 @@
 package com.mangareader.app.data.source
 
 import android.graphics.Bitmap
+import androidx.annotation.StringRes
+import com.mangareader.app.R
 import java.io.Closeable
+import java.io.IOException
 
 /** Acesso às páginas de um quadrinho, independente do formato do arquivo. */
 interface PageSource : Closeable {
@@ -24,4 +27,32 @@ interface PageSource : Closeable {
 
 class UnsupportedFormatException(message: String) : Exception(message)
 
-class CorruptComicException(message: String, cause: Throwable? = null) : Exception(message, cause)
+/**
+ * Por que um quadrinho não abriu. A interface mostra [messageRes] no idioma do usuário; a mensagem
+ * das exceções serve só para o log e para quem desenvolve.
+ */
+enum class ComicError(@StringRes val messageRes: Int) {
+    CANNOT_OPEN(R.string.error_cannot_open),
+    PASSWORD_PROTECTED(R.string.error_password_protected),
+    INVALID_OR_CORRUPT(R.string.error_invalid_or_corrupt),
+    UNRECOGNIZED_FORMAT(R.string.error_unrecognized_format),
+    NO_PAGES(R.string.error_no_pages),
+    OUT_OF_MEMORY(R.string.error_out_of_memory),
+    NOT_IN_LIBRARY(R.string.error_not_in_library),
+    UNEXPECTED(R.string.error_unexpected),
+}
+
+class CorruptComicException(
+    message: String,
+    cause: Throwable? = null,
+    val error: ComicError = ComicError.INVALID_OR_CORRUPT,
+) : Exception(message, cause)
+
+/** Traduz qualquer falha ao abrir ou importar um quadrinho para um motivo que a interface sabe mostrar. */
+fun Throwable.toComicError(): ComicError = when (this) {
+    is CorruptComicException -> error
+    is UnsupportedFormatException -> ComicError.UNRECOGNIZED_FORMAT
+    is OutOfMemoryError -> ComicError.OUT_OF_MEMORY
+    is IOException, is SecurityException -> ComicError.CANNOT_OPEN
+    else -> ComicError.UNEXPECTED
+}

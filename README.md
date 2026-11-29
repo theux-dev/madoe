@@ -55,6 +55,8 @@ gerenciamento de arquivos. Ele é publicado aqui como projeto de portfólio.
   mais novo, "Cores do sistema" (Material You). O contraste de cada paleta é conferido por testes automáticos.
 - Ícone do app à escolha (Madoe, Papel, Oceano ou Sakura), com versão de uma cor para os ícones
   temáticos do Android 13 ou mais novo. A troca usa `activity-alias`, sem permissões e sem reiniciar o app.
+- Interface em português e em inglês, que segue o idioma do aparelho. No Android 13 ou mais novo também dá
+  para escolher o idioma só do app, nas configurações do sistema.
 - Gerenciamento das pastas monitoradas e do armazenamento (capas geradas e cache temporário).
 - Introdução na primeira abertura.
 - Tela de licenças de terceiros (em Configurações > Sobre).
