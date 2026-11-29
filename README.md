@@ -16,6 +16,21 @@ O projeto começou como um leitor pessoal, para ler HQs e mangás dentro do ôni
 crescendo até virar um aplicativo completo, com biblioteca, coleções, leitor com vários modos e
 gerenciamento de arquivos. Ele é publicado aqui como projeto de portfólio.
 
+## Baixar
+
+O APK mais recente fica na página de [Releases](https://github.com/theux-dev/madoe/releases). Requer
+Android 8.0 ou mais novo.
+
+1. Baixe o arquivo `.apk` da versão mais recente.
+2. Abra o arquivo no celular. Na primeira vez, o Android pede para permitir a instalação de apps
+   do navegador ou do gerenciador de arquivos (é o aviso de "fontes desconhecidas").
+3. Se o Google Play Protect mostrar um alerta, o app ainda não tem reputação por ser novo e não vir da
+   Play Store: escolha instalar mesmo assim, se confiar na origem.
+
+O APK é oferecido para uso e teste pessoais, sem custo. Ele não pode ser modificado nem
+redistribuído (veja [Copyright and Usage](#copyright-and-usage)). O hash SHA-256 de cada APK está nas
+notas da Release, para conferir se o arquivo baixado é o original.
+
 ## Funcionalidades
 
 **Biblioteca**
@@ -190,6 +205,10 @@ cd madoe
 ./gradlew testDebugUnitTest        # testes de unidade (JVM)
 ./gradlew connectedDebugAndroidTest  # testes instrumentados (exigem dispositivo ou emulador)
 ```
+
+Para gerar o APK assinado de uma Release, crie o `keystore.properties` a partir do
+`keystore.properties.example` (ele e o `.jks` ficam fora do Git) e rode `./gradlew assembleRelease`.
+O APK sai em `app/build/outputs/apk/release/app-release.apk`.
 
 No Windows, use `gradlew.bat`. Se o Gradle não achar o SDK, crie `local.properties` com
 `sdk.dir=/caminho/do/Android/Sdk` ou defina `ANDROID_HOME`.
