@@ -14,15 +14,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
       # Usa a versão do Gradle definida em gradle/wrapper/gradle-wrapper.properties.
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Instalar plataforma e build-tools do Android
         run: |
@@ -43,7 +43,7 @@ jobs:
 
       - name: Guardar o relatório do lint
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lint-report
           path: app/build/reports/lint-results-debug.*
@@ -64,7 +64,7 @@ jobs:
       # Se o R8 reclamar de classes ausentes, o missing_rules.txt traz as regras sugeridas.
       - name: Guardar os relatórios do R8
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: r8-release
           path: app/build/outputs/mapping/release/
