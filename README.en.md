@@ -1,10 +1,10 @@
+<p align="center"><img src="docs/banner.en.png" width="100%" alt="Madoe: a window into your stories"></p>
+
 # Madoe - Comic and Manga Reader
 
 <p align="center"><a href="README.md">Português</a> · <b>English</b></p>
 
 [![Build and test](https://github.com/theux-dev/madoe/actions/workflows/build.yml/badge.svg)](https://github.com/theux-dev/madoe/actions/workflows/build.yml)
-
-> *A window into your stories.*
 
 Android · Kotlin · Jetpack Compose · Material 3 · 100% offline
 

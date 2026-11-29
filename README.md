@@ -1,10 +1,10 @@
+<p align="center"><img src="docs/banner.png" width="100%" alt="Madoe: a janela para as suas histórias"></p>
+
 # Madoe - Leitor de HQ e Mangá
 
 <p align="center"><b>Português</b> · <a href="README.en.md">English</a></p>
 
 [![Build and test](https://github.com/theux-dev/madoe/actions/workflows/build.yml/badge.svg)](https://github.com/theux-dev/madoe/actions/workflows/build.yml)
-
-> *A janela para as suas histórias.*
 
 Android · Kotlin · Jetpack Compose · Material 3 · 100% offline
 
