@@ -66,6 +66,7 @@ import com.mangareader.app.ui.theme.isDynamicColorAvailable
 fun SettingsScreen(
     onBack: () -> Unit,
     onOpenLicenses: () -> Unit,
+    onOpenFeedback: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val s by viewModel.settings.collectAsStateWithLifecycle()
@@ -267,6 +268,7 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                TextButton(onClick = onOpenFeedback) { Text(stringResource(R.string.feedback_title)) }
                 TextButton(onClick = onOpenLicenses) { Text(stringResource(R.string.third_party_licenses)) }
             }
         }

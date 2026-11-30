@@ -212,4 +212,22 @@
     <string name="error_not_in_library">This title is no longer in the library.</string>
     <string name="error_unexpected">Unexpected error.</string>
     <string name="import_failed_line">%1$s: %2$s</string>
+
+    <!-- User feedback -->
+    <string name="feedback_title">Send feedback</string>
+    <string name="feedback_intro">Something isn’t working, you can’t find a feature, or the app closed on its own? Tell us what happened so we can fix it. Nothing is sent automatically: Madoe only opens your browser or your email app, and you review everything before sending.</string>
+    <string name="feedback_note_label">What happened?</string>
+    <string name="feedback_note_placeholder">Describe the problem or suggestion and, if you can, what you were trying to do.</string>
+    <string name="feedback_include_info">Include app and device information</string>
+    <string name="feedback_include_info_detail">App version, Android version, device model and language.</string>
+    <string name="feedback_include_crash">Include the log of the last unexpected close</string>
+    <string name="feedback_include_crash_detail">It happened on %1$s. It is only the technical error log, and file addresses are removed.</string>
+    <string name="feedback_preview_show">See what will be sent</string>
+    <string name="feedback_preview_hide">Hide</string>
+    <string name="feedback_send_github">Open on GitHub</string>
+    <string name="feedback_send_email">Send by email</string>
+    <string name="feedback_github_hint">GitHub needs an account. If you don’t have one, use email.</string>
+    <string name="feedback_error_github">I couldn’t find a browser on this device. Go to github.com/theux-dev/madoe/issues and open an issue there.</string>
+    <string name="feedback_error_email">I couldn’t find an email app on this device. Write to %1$s.</string>
+    <string name="feedback_subject">Madoe feedback %1$s</string>
 </resources>

@@ -33,6 +33,9 @@ O APK é oferecido para uso e teste pessoais, sem custo. Ele não pode ser modif
 redistribuído (veja [Copyright and Usage](#copyright-and-usage)). O hash SHA-256 de cada APK está nas
 notas da Release, para conferir se o arquivo baixado é o original.
 
+Encontrou um problema? Use **Configurações > Sobre > Enviar feedback** no app (por GitHub ou por e-mail,
+sem precisar de conta) ou abra uma [issue](https://github.com/theux-dev/madoe/issues).
+
 ## Funcionalidades
 
 **Biblioteca**
@@ -76,6 +79,9 @@ notas da Release, para conferir se o arquivo baixado é o original.
   para escolher o idioma só do app, nas configurações do sistema.
 - Gerenciamento das pastas monitoradas e do armazenamento (capas geradas e cache temporário).
 - Introdução na primeira abertura.
+- Feedback pelo próprio app (Configurações > Sobre > Enviar feedback): abre uma nova issue no GitHub ou o
+  app de e-mail, já com a descrição e, se você quiser, as informações do aparelho e o registro do último
+  fechamento inesperado. Você vê tudo antes de enviar, e nada sai do app sozinho.
 - Tela de licenças de terceiros (em Configurações > Sobre).
 
 ## Capturas de tela

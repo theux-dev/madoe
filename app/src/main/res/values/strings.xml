@@ -212,4 +212,22 @@
     <string name="error_not_in_library">Este título não está mais na biblioteca.</string>
     <string name="error_unexpected">Erro inesperado.</string>
     <string name="import_failed_line">%1$s: %2$s</string>
+
+    <!-- Feedback do usuário -->
+    <string name="feedback_title">Enviar feedback</string>
+    <string name="feedback_intro">Algo não funciona, você não achou uma função ou o app fechou sozinho? Conte o que aconteceu para que possamos corrigir. Nada é enviado automaticamente: o Madoe só abre o navegador ou o seu app de e-mail, e você revisa tudo antes de enviar.</string>
+    <string name="feedback_note_label">O que aconteceu?</string>
+    <string name="feedback_note_placeholder">Descreva o problema ou a sugestão e, se puder, o que você estava tentando fazer.</string>
+    <string name="feedback_include_info">Incluir informações do app e do aparelho</string>
+    <string name="feedback_include_info_detail">Versão do app, versão do Android, modelo do aparelho e idioma.</string>
+    <string name="feedback_include_crash">Incluir o registro do último fechamento inesperado</string>
+    <string name="feedback_include_crash_detail">Aconteceu em %1$s. É só o registro técnico do erro, e os endereços de arquivos são removidos.</string>
+    <string name="feedback_preview_show">Ver o que será enviado</string>
+    <string name="feedback_preview_hide">Ocultar</string>
+    <string name="feedback_send_github">Abrir no GitHub</string>
+    <string name="feedback_send_email">Enviar por e-mail</string>
+    <string name="feedback_github_hint">No GitHub é preciso ter uma conta. Se você não tem, use o e-mail.</string>
+    <string name="feedback_error_github">Não encontrei um navegador neste aparelho. Acesse github.com/theux-dev/madoe/issues e abra uma issue por lá.</string>
+    <string name="feedback_error_email">Não encontrei um app de e-mail neste aparelho. Escreva para %1$s.</string>
+    <string name="feedback_subject">Feedback do Madoe %1$s</string>
 </resources>

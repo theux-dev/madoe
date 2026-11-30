@@ -30,6 +30,7 @@ import com.mangareader.app.ui.screens.DetailsScreen
 import com.mangareader.app.ui.screens.FeaturedScreen
 import com.mangareader.app.ui.screens.FilesScreen
 import com.mangareader.app.ui.screens.RecentScreen
+import com.mangareader.app.ui.settings.FeedbackScreen
 import com.mangareader.app.ui.settings.LicensesScreen
 import com.mangareader.app.ui.settings.SettingsScreen
 
@@ -110,9 +111,11 @@ fun MadoeRoot(showOnboarding: Boolean, onFinishOnboarding: () -> Unit) {
                     SettingsScreen(
                         onBack = { navController.popBackStack() },
                         onOpenLicenses = { navController.navigate(Routes.LICENSES) },
+                        onOpenFeedback = { navController.navigate(Routes.FEEDBACK) },
                     )
                 }
                 composable(Routes.LICENSES) { LicensesScreen(onBack = { navController.popBackStack() }) }
+                composable(Routes.FEEDBACK) { FeedbackScreen(onBack = { navController.popBackStack() }) }
             }
         }
     }
