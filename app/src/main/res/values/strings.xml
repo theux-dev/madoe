@@ -215,19 +215,30 @@
 
     <!-- Feedback do usuário -->
     <string name="feedback_title">Enviar feedback</string>
-    <string name="feedback_intro">Algo não funciona, você não achou uma função ou o app fechou sozinho? Conte o que aconteceu para que possamos corrigir. Nada é enviado automaticamente: o Madoe só abre o navegador ou o seu app de e-mail, e você revisa tudo antes de enviar.</string>
-    <string name="feedback_note_label">O que aconteceu?</string>
-    <string name="feedback_note_placeholder">Descreva o problema ou a sugestão e, se puder, o que você estava tentando fazer.</string>
+    <string name="feedback_intro">Algo não funciona, o app fechou sozinho ou você tem uma ideia? Escreva abaixo: a mensagem aparece pronta, do jeito que será enviada. Nada é enviado automaticamente: o Madoe só abre o navegador ou o seu app de e-mail, e você revisa tudo antes de enviar.</string>
     <string name="feedback_include_info">Incluir informações do app e do aparelho</string>
     <string name="feedback_include_info_detail">Versão do app, versão do Android, modelo do aparelho e idioma.</string>
     <string name="feedback_include_crash">Incluir o registro do último fechamento inesperado</string>
     <string name="feedback_include_crash_detail">Aconteceu em %1$s. É só o registro técnico do erro, e os endereços de arquivos são removidos.</string>
-    <string name="feedback_preview_show">Ver o que será enviado</string>
+    <string name="feedback_preview_show">Mostrar</string>
     <string name="feedback_preview_hide">Ocultar</string>
     <string name="feedback_send_github">Abrir no GitHub</string>
     <string name="feedback_send_email">Enviar por e-mail</string>
     <string name="feedback_github_hint">No GitHub é preciso ter uma conta. Se você não tem, use o e-mail.</string>
     <string name="feedback_error_github">Não encontrei um navegador neste aparelho. Acesse github.com/theux-dev/madoe/issues e abra uma issue por lá.</string>
     <string name="feedback_error_email">Não encontrei um app de e-mail neste aparelho. Escreva para %1$s.</string>
-    <string name="feedback_subject">Feedback do Madoe %1$s</string>
+    <string name="feedback_kind_problem">Algo não funciona</string>
+    <string name="feedback_kind_suggestion">Sugestão</string>
+    <string name="feedback_kind_other">Outro assunto</string>
+    <string name="feedback_note_label_problem">O que aconteceu?</string>
+    <string name="feedback_note_label_suggestion">Qual é a sua ideia?</string>
+    <string name="feedback_note_label_other">Sua mensagem</string>
+    <string name="feedback_note_placeholder_problem">Descreva o problema e o que apareceu na tela.</string>
+    <string name="feedback_note_placeholder_suggestion">Conte o que você gostaria que o Madoe fizesse.</string>
+    <string name="feedback_note_placeholder_other">Escreva o que quiser nos contar.</string>
+    <string name="feedback_steps_label">O que você fez antes do problema? (opcional)</string>
+    <string name="feedback_steps_placeholder">Ex.: abri um arquivo CBR, toquei no quadrinho e a tela ficou preta.</string>
+    <string name="feedback_steps_hint">Isso nos ajuda a ver o mesmo erro. Se puder, diga o formato do arquivo e o que você tocou, em ordem. Se não souber, pode deixar em branco.</string>
+    <string name="feedback_note_required">Escreva uma descrição para poder enviar.</string>
+    <string name="feedback_preview_title">Mensagem que será enviada</string>
 </resources>

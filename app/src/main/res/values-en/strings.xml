@@ -215,19 +215,30 @@
 
     <!-- User feedback -->
     <string name="feedback_title">Send feedback</string>
-    <string name="feedback_intro">Something isn’t working, you can’t find a feature, or the app closed on its own? Tell us what happened so we can fix it. Nothing is sent automatically: Madoe only opens your browser or your email app, and you review everything before sending.</string>
-    <string name="feedback_note_label">What happened?</string>
-    <string name="feedback_note_placeholder">Describe the problem or suggestion and, if you can, what you were trying to do.</string>
+    <string name="feedback_intro">Something isn’t working, the app closed on its own, or you have an idea? Write below: the message shows up ready, just as it will be sent. Nothing is sent automatically: Madoe only opens your browser or your email app, and you review everything before sending.</string>
     <string name="feedback_include_info">Include app and device information</string>
     <string name="feedback_include_info_detail">App version, Android version, device model and language.</string>
     <string name="feedback_include_crash">Include the log of the last unexpected close</string>
     <string name="feedback_include_crash_detail">It happened on %1$s. It is only the technical error log, and file addresses are removed.</string>
-    <string name="feedback_preview_show">See what will be sent</string>
+    <string name="feedback_preview_show">Show</string>
     <string name="feedback_preview_hide">Hide</string>
     <string name="feedback_send_github">Open on GitHub</string>
     <string name="feedback_send_email">Send by email</string>
     <string name="feedback_github_hint">GitHub needs an account. If you don’t have one, use email.</string>
     <string name="feedback_error_github">I couldn’t find a browser on this device. Go to github.com/theux-dev/madoe/issues and open an issue there.</string>
     <string name="feedback_error_email">I couldn’t find an email app on this device. Write to %1$s.</string>
-    <string name="feedback_subject">Madoe feedback %1$s</string>
+    <string name="feedback_kind_problem">Something doesn’t work</string>
+    <string name="feedback_kind_suggestion">Suggestion</string>
+    <string name="feedback_kind_other">Something else</string>
+    <string name="feedback_note_label_problem">What happened?</string>
+    <string name="feedback_note_label_suggestion">What’s your idea?</string>
+    <string name="feedback_note_label_other">Your message</string>
+    <string name="feedback_note_placeholder_problem">Describe the problem and what you saw on the screen.</string>
+    <string name="feedback_note_placeholder_suggestion">Tell us what you’d like Madoe to do.</string>
+    <string name="feedback_note_placeholder_other">Write whatever you’d like to tell us.</string>
+    <string name="feedback_steps_label">What did you do before the problem? (optional)</string>
+    <string name="feedback_steps_placeholder">E.g.: I opened a CBR file, tapped the comic and the screen went black.</string>
+    <string name="feedback_steps_hint">This helps us see the same error. If you can, mention the file format and what you tapped, in order. If you don’t know, you can leave it blank.</string>
+    <string name="feedback_note_required">Write a description to send it.</string>
+    <string name="feedback_preview_title">Message that will be sent</string>
 </resources>
