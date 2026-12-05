@@ -12,6 +12,7 @@ import com.mangareader.app.data.source.CorruptComicException
 import com.mangareader.app.data.source.IMAGE_URI_SEPARATOR
 import com.mangareader.app.data.source.PageSource
 import com.mangareader.app.data.source.PageSourceFactory
+import com.mangareader.app.data.source.displayTitle
 import com.mangareader.app.data.source.naturalCompare
 import com.mangareader.app.data.source.toComicError
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -69,15 +70,18 @@ class ComicImporter @Inject constructor(
             factory.open(format, key).use { source ->
                 if (source.pageCount <= 0) throw CorruptComicException("Nenhuma página encontrada", error = ComicError.NO_PAGES)
                 val cover = saveCover(source, key)
+                val meta = runCatching { source.readMetadata() }.getOrNull()
                 val id = repository.add(
                     ComicEntity(
                         uri = key,
-                        title = title,
+                        title = meta?.displayTitle(title) ?: title,
                         format = format,
                         sizeBytes = sizeBytes,
                         pageCount = source.pageCount,
                         addedAt = System.currentTimeMillis(),
                         coverPath = cover,
+                        series = meta?.series,
+                        number = meta?.number,
                     ),
                 )
                 if (id == null) ImportResult(duplicates = 1) else ImportResult(imported = 1)

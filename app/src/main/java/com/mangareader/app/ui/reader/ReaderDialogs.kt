@@ -224,6 +224,8 @@ internal fun InfoDialog(comic: ComicEntity, currentPage: Int, pageCount: Int, on
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 InfoLine(stringResource(R.string.detail_format), ".${comic.format.label}")
+                comic.series?.let { InfoLine(stringResource(R.string.detail_series), it) }
+                comic.number?.let { InfoLine(stringResource(R.string.detail_number), it) }
                 InfoLine(stringResource(R.string.detail_pages), pageCount.toString())
                 InfoLine(stringResource(R.string.detail_size), Formatter.formatShortFileSize(context, comic.sizeBytes))
                 InfoLine(stringResource(R.string.detail_added), formatDate(comic.addedAt))

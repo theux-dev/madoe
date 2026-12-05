@@ -241,4 +241,6 @@
     <string name="feedback_steps_hint">Isso nos ajuda a ver o mesmo erro. Se puder, diga o formato do arquivo e o que você tocou, em ordem. Se não souber, pode deixar em branco.</string>
     <string name="feedback_note_required">Escreva uma descrição para poder enviar.</string>
     <string name="feedback_preview_title">Mensagem que será enviada</string>
+    <string name="detail_series">Série</string>
+    <string name="detail_number">Número</string>
 </resources>

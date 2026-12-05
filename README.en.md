@@ -46,6 +46,8 @@ account needed) or open an [issue](https://github.com/theux-dev/madoe/issues).
   type is detected from its **content**, not its extension: a `.cbr` that is actually a ZIP opens
   normally.
 - Covers generated from the first page; format, size, page count and progress information.
+- Title, series and number read from the `ComicInfo.xml` that many comics carry inside the file (CBZ,
+  CBR, CB7 and CBT), so the library shows the right name, such as "Berserk #5".
 - Search by title and sorting by name, recently added or last read.
 - Favorites, collections (create, rename, delete and organize titles), renaming titles and
   **removing from the library without deleting the original file**.
@@ -56,7 +58,8 @@ account needed) or open an [issue](https://github.com/theux-dev/madoe/issues).
 
 - Page-by-page and continuous vertical scroll modes.
 - Reading direction from left to right (comics) or right to left (manga).
-- Page fit to the screen width or height; pinch zoom (up to 5x) in page-by-page mode.
+- Page fit to the screen width or height; pinch zoom (up to 5x) and double-tap zoom, both in
+  page-by-page mode and in continuous scroll.
 - Navigation by gestures, by tapping the sides of the screen and by buttons; page slider, "go to
   page" and page bookmarks.
 - Night mode, reader orientation (automatic, portrait or landscape), full screen and screen kept on
@@ -243,8 +246,11 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 - Password-protected files are not supported.
 - Very large "solid" RAR and 7z archives can be slow when jumping to distant pages, because the
   format requires decompressing everything that comes before.
-- Pinch zoom exists only in page-by-page mode; there is no double-tap zoom yet, nor zoom in
-  continuous scroll mode.
+- With double-tap enabled, a single tap (showing or hiding the controls, turning the page from the
+  sides) responds after a short wait, because the app has to know whether a second tap is coming.
+- `ComicInfo.xml` is only read when importing: comics already in the library must be removed and
+  imported again. In CBR and CB7 it is only read if it comes before the pages inside the file (solid
+  archives would be slow to open), and PDFs and loose images do not have this file.
 - Saving the page as an image requires Android 10 or newer; sharing it directly with other apps is
   not possible yet.
 - If a file is moved or deleted, the reader warns when you try to open it and offers to remove the

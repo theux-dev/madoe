@@ -22,6 +22,9 @@ data class ComicEntity(
     val currentPage: Int = 0,
     val isFavorite: Boolean = false,
     val coverPath: String? = null,
+    /** Série e número vindos do ComicInfo.xml, quando o arquivo tem. */
+    val series: String? = null,
+    val number: String? = null,
 )
 
 @Entity(tableName = "collections")

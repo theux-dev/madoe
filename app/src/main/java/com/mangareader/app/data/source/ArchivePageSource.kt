@@ -60,6 +60,26 @@ class ArchivePageSource internal constructor(
         return OriginalPage(bytes, extension)
     }
 
+    override fun readMetadata(): ComicMetadata? = try {
+        val names = backend.entryNames.map { it.replace('\\', '/') }
+        // O ComicInfo.xml mais perto da raiz do arquivo.
+        val index = names.withIndex()
+            .filter { (_, name) ->
+                name.substringAfterLast('/').equals(ComicInfoParser.FILE_NAME, ignoreCase = true) &&
+                    !name.contains("__MACOSX")
+            }
+            .minByOrNull { (_, name) -> name.count { it == '/' } }
+            ?.index
+        // Em RAR e 7z sólidos, ler uma entrada que vem depois das páginas pode custar descompactar quase
+        // tudo e atrasar a importação; nesses formatos só lemos o que vem antes da primeira página.
+        val cheap = backend.cheapRandomAccess || (index != null && index <= pages[0])
+        val size = if (index != null && cheap) backend.sizeOf(index) else -1L
+        if (index == null || size !in 1..ComicInfoParser.MAX_BYTES.toLong()) null
+        else ComicInfoParser.parse(backend.read(index))
+    } catch (e: Exception) {
+        null
+    }
+
     override fun close() = backend.close()
 
     companion object {

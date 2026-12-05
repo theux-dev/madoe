@@ -23,6 +23,12 @@ interface PageSource : Closeable {
      * @throws CorruptComicException se a página não puder ser lida.
      */
     fun readOriginal(index: Int): OriginalPage? = null
+
+    /**
+     * Título, série e número do `ComicInfo.xml` que o arquivo traz, se houver. Nunca falha: qualquer problema
+     * ao ler esse arquivo só significa "sem metadados".
+     */
+    fun readMetadata(): ComicMetadata? = null
 }
 
 class UnsupportedFormatException(message: String) : Exception(message)

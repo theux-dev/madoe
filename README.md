@@ -46,6 +46,8 @@ sem precisar de conta) ou abra uma [issue](https://github.com/theux-dev/madoe/is
   do arquivo é detectado pelo **conteúdo**, não pela extensão: um `.cbr` que na verdade é um ZIP abre
   normalmente.
 - Capas geradas a partir da primeira página; informações de formato, tamanho, páginas e progresso.
+- Título, série e número lidos do `ComicInfo.xml` que muitos quadrinhos trazem dentro do arquivo (CBZ,
+  CBR, CB7 e CBT), para a biblioteca mostrar o nome certo, como "Berserk #5".
 - Busca por título e ordenação por nome, adição recente ou última leitura.
 - Favoritos, coleções (criar, renomear, excluir e organizar títulos), renomear títulos e
   **remover da biblioteca sem apagar o arquivo original**.
@@ -56,7 +58,8 @@ sem precisar de conta) ou abra uma [issue](https://github.com/theux-dev/madoe/is
 
 - Modos página a página e rolagem contínua vertical.
 - Direção de leitura da esquerda para a direita (HQs) ou da direita para a esquerda (mangás).
-- Ajuste da página à largura ou à altura da tela; zoom por pinça (até 5x) no modo página a página.
+- Ajuste da página à largura ou à altura da tela; zoom por pinça (até 5x) e por toque duplo, tanto no modo
+  página a página quanto na rolagem contínua.
 - Navegação por gestos, por toque nas laterais da tela e por botões; controle deslizante de páginas,
   "ir para página" e marcadores de página.
 - Modo noturno, orientação do leitor (automática, vertical ou horizontal), tela cheia e tela sempre
@@ -239,8 +242,11 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 - Arquivos protegidos por senha não são suportados.
 - Arquivos RAR e 7z "sólidos" muito grandes podem ser lentos ao pular para páginas distantes,
   porque o formato obriga a descompactar o que vem antes.
-- O zoom por pinça existe só no modo página a página; ainda não há zoom por toque duplo nem no modo
-  de rolagem contínua.
+- Com o toque duplo ativo, o toque simples (mostrar ou esconder os controles, virar a página pelas
+  laterais) responde com uma pequena espera, porque o app precisa saber se vem um segundo toque.
+- O `ComicInfo.xml` só é lido na importação: quadrinhos que já estavam na biblioteca precisam ser
+  removidos e importados de novo. Em CBR e CB7 ele só é lido se vier antes das páginas dentro do
+  arquivo (arquivos sólidos seriam lentos de abrir), e PDFs e imagens soltas não têm esse arquivo.
 - Salvar a página como imagem exige Android 10 ou mais novo; ainda não é possível compartilhá-la diretamente com outros apps.
 - Se um arquivo for movido ou apagado, o leitor avisa ao tentar abri-lo e oferece remover o título,
   mas os cartões da biblioteca ainda não são marcados como indisponíveis automaticamente.

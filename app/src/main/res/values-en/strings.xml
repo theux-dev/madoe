@@ -241,4 +241,6 @@
     <string name="feedback_steps_hint">This helps us see the same error. If you can, mention the file format and what you tapped, in order. If you don’t know, you can leave it blank.</string>
     <string name="feedback_note_required">Write a description to send it.</string>
     <string name="feedback_preview_title">Message that will be sent</string>
+    <string name="detail_series">Series</string>
+    <string name="detail_number">Number</string>
 </resources>

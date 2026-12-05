@@ -15,6 +15,15 @@ import org.apache.commons.compress.archivers.zip.ZipFile
 internal interface ArchiveBackend : Closeable {
     val entryNames: List<String>
     fun read(index: Int): ByteArray
+
+    /** Tamanho descompactado da entrada, ou -1 se o formato não informar. */
+    fun sizeOf(index: Int): Long
+
+    /**
+     * `true` quando ler uma entrada isolada é barato (ZIP e TAR). Em RAR e 7z "sólidos" pode ser preciso
+     * descompactar tudo o que vem antes dela.
+     */
+    val cheapRandomAccess: Boolean
 }
 
 private fun List<Closeable>.closeAll() = forEach { runCatching { it.close() } }
@@ -25,6 +34,8 @@ internal class ZipBackend(
 ) : ArchiveBackend {
     private val entries: List<ZipArchiveEntry> = zip.entries.asSequence().filter { !it.isDirectory }.toList()
     override val entryNames: List<String> = entries.map { it.name }
+    override val cheapRandomAccess = true
+    override fun sizeOf(index: Int): Long = entries[index].size
 
     override fun read(index: Int): ByteArray =
         synchronized(zip) { zip.getInputStream(entries[index]).use { it.readBytes() } }
@@ -41,6 +52,8 @@ internal class TarBackend(
 ) : ArchiveBackend {
     private val entries: List<TarArchiveEntry> = tar.entries.filter { it.isFile }
     override val entryNames: List<String> = entries.map { it.name }
+    override val cheapRandomAccess = true
+    override fun sizeOf(index: Int): Long = entries[index].size
 
     override fun read(index: Int): ByteArray =
         synchronized(tar) { tar.getInputStream(entries[index]).use { it.readBytes() } }
@@ -58,6 +71,8 @@ internal class SevenZBackend(
     private val entries: List<SevenZArchiveEntry> =
         sevenZ.entries.filter { !it.isDirectory && it.hasStream() }
     override val entryNames: List<String> = entries.map { it.name }
+    override val cheapRandomAccess = false
+    override fun sizeOf(index: Int): Long = entries[index].size
 
     override fun read(index: Int): ByteArray =
         synchronized(sevenZ) { sevenZ.getInputStream(entries[index]).use { it.readBytes() } }
@@ -74,6 +89,8 @@ internal class RarBackend(
 ) : ArchiveBackend {
     private val headers: List<FileHeader> = rar.fileHeaders.filter { !it.isDirectory }
     override val entryNames: List<String> = headers.map { it.fileName }
+    override val cheapRandomAccess = false
+    override fun sizeOf(index: Int): Long = headers[index].fullUnpackSize
 
     override fun read(index: Int): ByteArray = synchronized(rar) {
         val out = ByteArrayOutputStream()

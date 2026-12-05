@@ -98,6 +98,8 @@ private fun DetailsContent(comic: ComicEntity, dialogs: ComicDialogs, onRead: (L
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                comic.series?.let { InfoRow(stringResource(R.string.detail_series), it) }
+                comic.number?.let { InfoRow(stringResource(R.string.detail_number), it) }
                 InfoRow(stringResource(R.string.detail_pages), comic.pageCount.toString())
                 InfoRow(stringResource(R.string.detail_size), Formatter.formatShortFileSize(context, comic.sizeBytes))
                 InfoRow(stringResource(R.string.detail_added), formatDate(comic.addedAt))

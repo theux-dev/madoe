@@ -1,6 +1,8 @@
 package com.mangareader.app.ui.reader
 
 import android.graphics.Bitmap
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -31,15 +33,19 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.ContentScale
@@ -47,12 +53,18 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.lerp
 import com.mangareader.app.R
 import com.mangareader.app.data.model.FitMode
 import kotlin.math.abs
 import kotlin.math.max
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
 private const val MAX_SCALE = 5f
+
+/** Resolução pedida na rolagem contínua, em múltiplos da largura da tela: folga para dar zoom sem borrar. */
+private const val CONTINUOUS_QUALITY = 2f
 
 internal sealed interface PageResult {
     data object Loading : PageResult
@@ -131,16 +143,40 @@ private fun ZoomableBitmap(
     var offset by remember(bitmap, fit, cw, ch, startAtRight) { mutableStateOf(startOffset) }
     val imageBitmap = remember(bitmap) { bitmap.asImageBitmap() }
     val colorFilter = remember(night) { nightFilter(night) }
+    val scope = rememberCoroutineScope()
+    val zoomJob = remember { arrayOfNulls<Job>(1) }
 
     Box(
         Modifier
             .fillMaxSize()
-            .pointerInput(cw, ch) {
-                detectTapGestures(onTap = { onTap(it.x, size.width) })
+            .pointerInput(cw, ch, baseW, baseH) {
+                detectTapGestures(
+                    onTap = { onTap(it.x, size.width) },
+                    // Toque duplo: amplia no ponto tocado; se já houver zoom, volta ao ajuste.
+                    onDoubleTap = { tap ->
+                        zoomJob[0]?.cancel()
+                        zoomJob[0] = scope.launch {
+                            val fromScale = scale
+                            val fromOffset = offset
+                            val toScale = doubleTapScale(fromScale)
+                            val ratio = toScale / fromScale
+                            val focus = tap - Offset(cw / 2f, ch / 2f)
+                            val toOffset = Offset(
+                                clampTranslation(focusedTranslation(fromOffset.x, focus.x, ratio), maxPan(baseW, cw, toScale)),
+                                clampTranslation(focusedTranslation(fromOffset.y, focus.y, ratio), maxPan(baseH, ch, toScale)),
+                            )
+                            animate(0f, 1f, animationSpec = tween(ZOOM_ANIMATION_MS)) { t, _ ->
+                                scale = lerp(fromScale, toScale, t)
+                                offset = Offset(lerp(fromOffset.x, toOffset.x, t), lerp(fromOffset.y, toOffset.y, t))
+                            }
+                        }
+                    },
+                )
             }
             .pointerInput(baseW, baseH, cw, ch) {
                 awaitEachGesture {
                     awaitFirstDown(requireUnconsumed = false)
+                    zoomJob[0]?.cancel()
                     do {
                         val event = awaitPointerEvent()
                         val zoom = event.calculateZoom()
@@ -208,7 +244,11 @@ private fun PageError(onRetry: () -> Unit) {
     }
 }
 
-/** Modo de rolagem contínua vertical: páginas empilhadas, sempre ajustadas à largura. */
+/**
+ * Modo de rolagem contínua vertical: páginas empilhadas, sempre ajustadas à largura. Aceita zoom por
+ * pinça e por toque duplo. Com zoom, o arrasto move a janela visível e, ao chegar na borda de cima ou de
+ * baixo, continua rolando a lista; sem zoom, a lista rola normalmente.
+ */
 @Composable
 internal fun ContinuousReader(
     loader: PageLoader,
@@ -218,15 +258,83 @@ internal fun ContinuousReader(
     onTap: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    BoxWithConstraints(
-        modifier
-            .fillMaxSize()
-            .pointerInput(Unit) { detectTapGestures(onTap = { onTap() }) },
-    ) {
+    BoxWithConstraints(modifier.fillMaxSize().clipToBounds()) {
         val width = constraints.maxWidth
-        LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
-            items(count = pageCount, key = { it }) { index ->
-                ContinuousPage(loader, index, width, night)
+        val w = width.toFloat()
+        val h = constraints.maxHeight.toFloat()
+        // A ampliação parte do canto superior esquerdo; offsetX/offsetY são negativos (ou zero).
+        var scale by remember(loader) { mutableFloatStateOf(1f) }
+        var offsetX by remember(loader) { mutableFloatStateOf(0f) }
+        var offsetY by remember(loader) { mutableFloatStateOf(0f) }
+        val scope = rememberCoroutineScope()
+        val zoomJob = remember { arrayOfNulls<Job>(1) }
+
+        Box(
+            Modifier
+                .fillMaxSize()
+                .pointerInput(w, h) {
+                    detectTapGestures(
+                        onTap = { onTap() },
+                        onDoubleTap = { tap ->
+                            zoomJob[0]?.cancel()
+                            zoomJob[0] = scope.launch {
+                                val fromScale = scale
+                                val fromX = offsetX
+                                val fromY = offsetY
+                                val toScale = doubleTapScale(fromScale)
+                                val ratio = toScale / fromScale
+                                val toX = clampToWindow(focusedTranslation(fromX, tap.x, ratio), w, toScale)
+                                val toY = clampToWindow(focusedTranslation(fromY, tap.y, ratio), h, toScale)
+                                animate(0f, 1f, animationSpec = tween(ZOOM_ANIMATION_MS)) { t, _ ->
+                                    scale = lerp(fromScale, toScale, t)
+                                    offsetX = lerp(fromX, toX, t)
+                                    offsetY = lerp(fromY, toY, t)
+                                }
+                            }
+                        },
+                    )
+                }
+                .pointerInput(w, h) {
+                    awaitEachGesture {
+                        // Passa "Initial" para poder tomar o gesto antes da lista quando há zoom ou pinça.
+                        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                        zoomJob[0]?.cancel()
+                        do {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            val zoom = event.calculateZoom()
+                            val pan = event.calculatePan()
+                            val pinching = event.changes.count { it.pressed } >= 2
+                            // Sem zoom e com um dedo só, não mexe: a lista rola sozinha.
+                            if ((pinching || scale > 1.001f) && (zoom != 1f || pan != Offset.Zero)) {
+                                val centroid = event.calculateCentroid(useCurrent = false)
+                                val focus = if (centroid.isSpecified) centroid else Offset.Zero
+                                val raw = (scale * zoom).coerceIn(1f, MAX_ZOOM)
+                                val newScale = if (raw < 1.02f) 1f else raw
+                                val ratio = newScale / scale
+                                offsetX = clampToWindow(focusedTranslation(offsetX, focus.x, ratio) + pan.x, w, newScale)
+                                val zoomedY = clampToWindow(focusedTranslation(offsetY, focus.y, ratio), h, newScale)
+                                val vertical = panWithinWindow(zoomedY, pan.y, h, newScale)
+                                offsetY = vertical.offset
+                                scale = newScale
+                                // O que passou da borda rola a lista (em pixels da lista, não da tela).
+                                if (vertical.overflow != 0f) listState.dispatchRawDelta(-vertical.overflow / newScale)
+                                event.changes.forEach { if (it.positionChanged()) it.consume() }
+                            }
+                        } while (event.changes.any { it.pressed })
+                    }
+                }
+                .graphicsLayer {
+                    transformOrigin = TransformOrigin(0f, 0f)
+                    scaleX = scale
+                    scaleY = scale
+                    translationX = offsetX
+                    translationY = offsetY
+                },
+        ) {
+            LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+                items(count = pageCount, key = { it }) { index ->
+                    ContinuousPage(loader, index, width, night)
+                }
             }
         }
     }
@@ -236,7 +344,7 @@ internal fun ContinuousReader(
 private fun ContinuousPage(loader: PageLoader, index: Int, width: Int, night: Boolean) {
     var retry by remember { mutableIntStateOf(0) }
     // maxHeight = 1: só a largura decide a resolução, porque a página é ajustada à largura.
-    val result by rememberPageResult(loader, index, (width * 1.25f).toInt(), 1, retry)
+    val result by rememberPageResult(loader, index, (width * CONTINUOUS_QUALITY).toInt(), 1, retry)
     val colorFilter = remember(night) { nightFilter(night) }
 
     when (val r = result) {
