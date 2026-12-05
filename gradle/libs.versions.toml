@@ -18,7 +18,7 @@ androidxTestRunner = "1.6.2"
 commonsCompress = "1.28.0"
 coil = "2.7.0"
 junrar = "8.1.1"
-xz = "1.10"
+xz = "1.12"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
